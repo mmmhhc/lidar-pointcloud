@@ -1,0 +1,24 @@
+point数据不能用numpy数组格式读取，需要先转换
+points = np.asarray(pcd_down.points)
+
+
+安装CSF（布料模拟算法）需要C++插件，可以从VS installer里找C++桌面开发，但是耗时较长
+
+在Anaconda Prompt (CMD.exe Prompt) 里，依次执行下面的命令：
+conda create -n pointcloud python=3.9 -y
+conda activate pointcloud
+
+再用pip安装：
+pip install cloth-simulation-filter
+
+若新建工程文件，需要在pip里先激活环境：
+conda activate pointcloud
+再安装：
+pip install cloth-simulation-filter
+
+在Terminal里加一行：pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+作用：统一你的下载源，让 pip 每次都从同一个地方找缓存。
+
+升级版本：python.exe -m pip install --upgrade pip
+
+

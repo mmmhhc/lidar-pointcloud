@@ -1,0 +1,41 @@
+注意C#和C++区别，一般都是用C++
+
+配置：打开项目属性，VC++ 目录：包含目录，库目录；再在链接器 → 输入里找到附加依赖项（Debug)
+CSF配置路径：
+
+包含目录：
+D:\PCL\PCL 1.9.1\include\pcl-1.9
+D:\PCL\PCL 1.9.1\3rdParty\Boost\include\boost-1_68
+D:\PCL\PCL 1.9.1\3rdParty\Eigen\eigen3
+D:\PCL\PCL 1.9.1\3rdParty\VTK\include\vtk-8.1
+
+库目录：
+D:\PCL\PCL 1.9.1\lib
+D:\PCL\PCL 1.9.1\3rdParty\Boost\lib
+D:\PCL\PCL 1.9.1\3rdParty\VTK\lib
+
+附加依赖项：
+pcl_common_debug.lib
+pcl_io_debug.lib
+pcl_filters_debug.lib
+pcl_visualization_debug.lib
+boost_system-vc141-mt-gd-1_68.lib
+
+
+指针：传地址，可为空，可改变对象
+引用：传地址，不为空，可修改原值
+传值：完全拷贝，不可修改原值
+
+对比维度	                                    第一个（引用 &）	                                                 第二个（传值）
+内存开销	                                    极小（仅传递地址）	                                         极大（完整拷贝所有元素）
+时间开销	                                    极快（O(1)）	                                                         慢（O(N)，N为向量大小）
+函数内修改是否影响外部	            影响	                                                                 不影响
+适用场景	          需要修改输入数据，或追求极致性能且无需保留原始数据	需要保留原始数据不变（函数内部做“只读”处理时）
+
+对比维度	                                     引用 (&)	                                                          指针 (*)
+是否可为空	                                     不能，必须绑定到有效对象	                                  可以为 nullptr
+能否重新指向其他对象	                     不能，一旦绑定就不能改变	                                  能，可以随时指向别的对象
+访问成员语法	                              用 .（如 x.size()）                                            	  用 -> 或 (*x).（如 x->size()）
+调用方式	                                      直接传变量：func(x)	                                          传地址：func(&x)
+安全性	                                      更安全（自动管理，不会出现空指针）	                  较危险（需要手动检查空指针）
+底层实现	                                      本质上也是地址传递	                                          也是地址传递

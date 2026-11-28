@@ -1,0 +1,95 @@
+第一步：
+选择Add PCL to the system PATH for current user
+完成安装
+
+
+第二步：
+手动添加环境变量
+打开环境变量设置
+按 Win + R，输入 sysdm.cpl，回车。
+切换到“高级”选项卡，点击“环境变量”。
+在“系统变量”列表里找到 Path，选中后点击“编辑”。
+添加以下两行：
+D:\PCL1.12\bin
+D:\PCL1.12\3rdParty\OpenNI2\Bin
+后重启电脑
+
+第三步：
+
+1.配置 VS2017 项目属性
+打开项目属性：
+在 VS2017 里打开你的项目
+右键项目 → 属性
+配置选 Debug，平台选 Win32（或 x64，取决于你安装的版本，通常选 Win32 或 x64 都可以，但要和 PCL 版本一致）
+
+2.配置 VC++ 目录：
+包含目录：
+D:\PCL1.12\include\pcl-1.12
+D:\PCL1.12\3rdParty\Boost\include\boost-1_78
+D:\PCL1.12\3rdParty\Eigen\eigen3
+D:\PCL1.12\3rdParty\VTK\include\vtk-9.1
+库目录：
+D:\PCL1.12\lib
+D:\PCL1.12\3rdParty\Boost\lib
+D:\PCL1.12\3rdParty\VTK\lib
+
+3.配置附加依赖项
+左侧选择 链接器 → 输入
+在附加依赖项 里添加以下 .lib 文件（Debug 模式）（以文件夹里实际情况而定）
+pcl_commond.lib
+pcl_iod.lib
+pcl_filtersd.lib
+pcl_visualizationd.lib
+pcl_surfaced.lib
+vtkCommonCore-9.0-gd.lib
+vtkFiltersGeneral-9.0-gd.lib
+vtkIOCore-9.0-gd.lib
+vtkIOImage-9.0-gd.lib
+vtkImagingCore-9.0-gd.lib
+vtkRenderingCore-9.0-gd.lib
+vtkRenderingOpenGL2-9.0-gd.lib
+boost_system-vc142-mt-gd-x64-1_78.lib
+boost_filesystem-vc142-mt-gd-x64-1_78.lib
+boost_thread-vc142-mt-gd-x64-1_78.lib
+
+4.配置预处理器定义（避免兼容性警告）
+左侧选择 C/C++ → 预处理器
+在预处理器定义里添加：(注意这里是短下划线）
+WIN32
+-DEBUG
+-CONSOLE
+-CRT_SECURE_NO_WARNINGS
+-SILENCE_ALL_CXX17_DEPRECATION_WARNINGS
+NOMINMAX
+VTK-LEGACY-SILENT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+（点击“新建”，输入 D:\PCL\PCL 1.9.1\bin
+即实际安装路径
+再新建一个，输入 D:\PCL\OpenNI2\Redist，即OpenNI2.dll所在位置
+确认后一路点击“确定”保存。
+注意在cmd里选择路径格式是 dir "D:\......."）
+
+

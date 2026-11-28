@@ -1,0 +1,13 @@
+# 作者环境：Python 3.9+
+numpy>=1.24
+matplotlib>=3.7
+
+# 点云读取与可视化
+laspy>=2.5
+open3d>=0.18
+
+# 聚类
+scikit-learn>=1.3
+
+# CSF 的 Python 绑定，安装后 import CSF
+cloth-simulation-filter

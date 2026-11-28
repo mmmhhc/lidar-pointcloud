@@ -1,0 +1,35 @@
+1.PyCharm 迁移备忘：
+
+【PyCharm 已迁到 D 盘】
+配置：D:\PyCharmData\config
+缓存：D:\PyCharmData\system
+idea.properties 已改
+C 盘旧文件可删（AppData 里那两个 PyCharm 文件夹）
+
+
+
+
+2.Python 环境急救卡：
+
+【当前解释器】
+E:\RSsoft\python.exe
+
+【缺包时】
+在 PyCharm 的 Terminal 里执行：
+pip install numpy open3d matplotlib scikit-learn laspy
+
+【一键恢复】
+pip freeze > requirements.txt   （导出）
+pip install -r requirements.txt （恢复）
+
+
+
+
+
+3.以后新建项目时记住：
+
+【别踩坑】
+新建项目时：
+选 Existing interpreter
+→ E:\RSsoft\python.exe
+不要选 New virtual environment
